@@ -1,8 +1,10 @@
+[Українська](README.md) | [Русский](README.ru.md)
+
 # Delivery Tracker
 
-Кастомное приложение для Frappe Framework (учет заявок на доставку). Работает на чистом Frappe v14/v15+ без установки ERPNext.
+Кастомний застосунок для Frappe Framework для обліку заявок на доставку. Працює на чистому Frappe v14/v15+ без встановлення ERPNext.
 
-## Установка на локальный bench
+## Встановлення на локальний bench
 
 ```bash
 cd ~/frappe-bench
@@ -11,21 +13,21 @@ bench --site <site_name> install-app delivery_tracker
 bench --site <site_name> migrate
 ```
 
-После установки документ `Delivery Request` доступен через поиск в Frappe Desk. Права по умолчанию настроены для роли `System Manager`.
+Після встановлення документ `Delivery Request` доступний через пошук у Frappe Desk. Права за замовчуванням налаштовані для ролі `System Manager`.
 
 ## API
 
-Метод `delivery_tracker.api.get_delivery_requests` требует авторизации (`@frappe.whitelist()`).  
-Токен (`api_key:api_secret`) можно сгенерировать в профиле пользователя: **User -> API Access -> Generate Keys**.
+Метод `delivery_tracker.api.get_delivery_requests` потребує авторизації (`@frappe.whitelist()`).  
+Токен (`api_key:api_secret`) можна згенерувати в профілі користувача: **User -> API Access -> Generate Keys**.
 
-Получить все актуальные заявки (черновики и проведенные, кроме отмененных):
+Отримати всі актуальні заявки (чернетки та проведені, крім скасованих):
 
 ```bash
 curl -X GET "http://localhost:8000/api/method/delivery_tracker.api.get_delivery_requests" \
   -H "Authorization: token <api_key>:<api_secret>"
 ```
 
-Фильтрация по статусу (`Draft`, `In Transit`, `Delivered`, `Cancelled`):
+Фільтрація за статусом (`Draft`, `In Transit`, `Delivered`, `Cancelled`):
 
 ```bash
 curl -G "http://localhost:8000/api/method/delivery_tracker.api.get_delivery_requests" \
@@ -33,7 +35,7 @@ curl -G "http://localhost:8000/api/method/delivery_tracker.api.get_delivery_requ
   -H "Authorization: token <api_key>:<api_secret>"
 ```
 
-Пример ответа:
+Приклад відповіді:
 
 ```json
 {
@@ -49,7 +51,7 @@ curl -G "http://localhost:8000/api/method/delivery_tracker.api.get_delivery_requ
 }
 ```
 
-## Тесты
+## Тести
 
 ```bash
 bench --site <site_name> run-tests --app delivery_tracker
