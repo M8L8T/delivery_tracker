@@ -1,0 +1,6 @@
+app_name = "delivery_tracker"
+app_title = "Delivery Tracker"
+app_publisher = "M8L8T"
+app_description = "Delivery requests tracking app for Frappe"
+app_email = "205527150+M8L8T@users.noreply.github.com"
+app_license = "mit"
